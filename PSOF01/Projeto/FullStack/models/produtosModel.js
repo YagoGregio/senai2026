@@ -3,7 +3,7 @@ const db = require("../config/database");
 const produtosModel = {
   async listarTodos() {
     const [linhas] = await db.query(
-      "SELECT id, nome, preco, criado_em FROM produtos ORDER BY id DESC"
+      "SELECT id, nome, preco, criado_em FROM produtos ORDER BY id DESC",
     );
     return linhas;
   },
@@ -11,7 +11,7 @@ const produtosModel = {
   async buscarPorID(id) {
     const [linhas] = await db.query(
       "SELECT id, nome, descricao, preco, criado_em FROM produtos WHERE id = ?",
-      [id]
+      [id],
     );
     return linhas[0];
   },
@@ -20,7 +20,7 @@ const produtosModel = {
     const { nome, descricao, preco } = produto;
     const [resultado] = await db.query(
       "INSERT INTO produtos (nome, descricao, preco) VALUES (?, ?, ?)",
-      [nome, descricao || null, preco]
+      [nome, descricao || null, preco],
     );
     return resultado.insertId;
   },
@@ -29,16 +29,15 @@ const produtosModel = {
     const { nome, descricao, preco } = produto;
     const [resultado] = await db.query(
       "UPDATE produtos SET nome = ?, descricao = ?, preco = ? WHERE id = ?",
-      [nome, descricao || null, preco, id]
+      [nome, descricao || null, preco, id],
     );
     return resultado.affectedRows;
   },
 
   async excluir(id) {
-    const [resultado] = await db.query(
-      "DELETE FROM produtos WHERE id = ?",
-      [id]
-    );
+    const [resultado] = await db.query("DELETE FROM produtos WHERE id = ?", [
+      id,
+    ]);
     return resultado.affectedRows;
   },
 };
