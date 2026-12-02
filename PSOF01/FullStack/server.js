@@ -4,8 +4,8 @@ const express = require('express');
 
 const cors = require('cors');
 
-const produtoRoutes = require('./routes/produtoRoutes');
-
+const produtoRoutes = require('./routes/produtoRoutes.js');
+const usuarioRoutes = require('./routes/usuarioRoutes.js')
 
 const app = express();
 
@@ -16,6 +16,7 @@ app.use(express.json());
 app.use(express.static('public'));
 
 app.use('/api/produtos', produtoRoutes);
+app.use('/api/usuarios', usuarioRoutes);
 
 app.get('/api', (req, res) => {
     res.json({ mensagem: 'API de produtos funcionando!' });
