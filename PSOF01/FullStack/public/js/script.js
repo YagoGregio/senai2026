@@ -1,5 +1,5 @@
 // Define o endereco base da API criada no Back-end.
-const API_URL = '/api/produtos';
+const API_URL = 'http://localhost:3000/api/produtos';
 
 // Guarda referencias dos elementos HTML que serao utilizados.
 const formProduto = document.getElementById('formProduto');
