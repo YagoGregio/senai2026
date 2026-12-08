@@ -116,3 +116,6 @@ A API fica disponível em `http://localhost:3000/api/produtos`.
 ### Usuários no banco de dados
 
 ![Tabela usuarios no phpMyAdmin](img/usuarios-banco.png)
+
+# Tela de Login
+![Tela de Login](img/tela-login.jpeg)
