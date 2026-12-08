@@ -28,4 +28,9 @@ app.listen(PORT, () => {
     console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
 
+app.use((req, res) => {
+    console.log('404 em:', req.method, req.originalUrl);
+    res.status(404).json({ erro: `Rota não encontrada: ${req.method} ${req.originalUrl}` });
+});
+
 console.log('DB:', process.env.DB_HOST, process.env.DB_USER, process.env.DB_NAME);

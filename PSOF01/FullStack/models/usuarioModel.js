@@ -33,5 +33,5 @@ const login = async ({ email, senha }) => {
 
 module.exports = {
   login,
-  cadastrar,
+  cadastrar
 };

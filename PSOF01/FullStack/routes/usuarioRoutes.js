@@ -6,5 +6,6 @@ const usuarioController = require('../controllers/usuarioController.js');
 
 router.post('/cadastrar', usuarioController.cadastrar)
 router.post('/login', usuarioController.login);
+router.get('/', usuarioController.login)
 
 module.exports = router;

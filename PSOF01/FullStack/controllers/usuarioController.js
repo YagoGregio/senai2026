@@ -14,8 +14,8 @@ const login = async (req, res) => {
   try {
     const usuario = await usuarioModel.login(req.body);
 
-    if (usuario.length == 0) {
-      res.status(404).json({ Info: "E-mail ou Senha Incorretos" });
+    if (usuario.length === 0) {
+      res.status(401).json({ Info: "E-mail ou Senha Incorretos" });
     } else {
       res.status(200).json(usuario[0]);
     }
