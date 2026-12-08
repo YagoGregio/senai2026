@@ -35,13 +35,13 @@ A API fica disponível em `http://localhost:3000/api/produtos`.
 
 `GET /api/produtos`
 
-![Listagem de produtos](imagens/listar.jpeg)
+![Listagem de produtos](img/listar.jpeg)
 
 ### Buscar por ID
 
 `GET /api/produtos/6`
 
-![Busca do produto 6](imagens/buscar-por-id.jpeg)
+![Busca do produto 6](img/buscar-por-id.jpeg)
 
 ### Cadastrar produto
 
@@ -55,7 +55,7 @@ A API fica disponível em `http://localhost:3000/api/produtos`.
 }
 ```
 
-![Cadastro de produto](imagens/criar.jpeg)
+![Cadastro de produto](img/criar.jpeg)
 
 ### Atualizar produto
 
@@ -69,10 +69,10 @@ A API fica disponível em `http://localhost:3000/api/produtos`.
 }
 ```
 
-![Atualização do produto 6](imagens/atualizar.jpeg)
+![Atualização do produto 6](img/atualizar.jpeg)
 
 ### Excluir produto
 
 `DELETE /api/produtos/7`
 
-![Exclusão do produto 7](imagens/excluir.jpeg)
+![Exclusão do produto 7](img/excluir.jpeg)
