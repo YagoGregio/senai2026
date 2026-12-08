@@ -1,0 +1,103 @@
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ESTRUTURA DA PÁGINA */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+}
+
+/* CONTAINER PRINCIPAL */
+main {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 32px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* CABEÇALHO */
+header {
+  margin-bottom: 30px;
+  color: #1e293b;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* FORMULÁRIO */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* CAMPOS */
+input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 15px;
+  color: #1e293b;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+input::placeholder {
+  color: #94a3b8;
+}
+
+input:focus {
+  border-color: #3b82f6;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+/* BOTÃO */
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 5px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 480px) {
+  main {
+    padding: 32px 22px;
+  }
+
+  header {
+    font-size: 23px;
+  }
+}
