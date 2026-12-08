@@ -10,7 +10,7 @@ botaoEntrar.addEventListener("click", (event) => {
   const usuario = campoEmail.value.trim();
   const senha = campoSenha.value;
 
-  if (usuario === "kennor@gmail.com" && senha === "senha123") {
+  if (usuario === "teste@gmail.com" && senha === "senha123") {
     mensagemErro.textContent = "";
     window.location.href = "../public/index.html";
   } else {
