@@ -76,3 +76,43 @@ A API fica disponível em `http://localhost:3000/api/produtos`.
 `DELETE /api/produtos/7`
 
 ![Exclusão do produto 7](img/excluir.jpeg)
+
+## Usuários
+
+### Rotas
+
+| Método | Rota | Descrição | Sucesso |
+|---|---|---|---|
+| POST | `/api/usuarios/cadastrar` | Cadastra um usuário | 200 |
+| POST | `/api/usuarios/login` | Faz o login | 200 |
+
+### Cadastrar usuário
+
+`POST /api/usuarios/cadastrar`
+
+```json
+{
+  "nome": "teste",
+  "email": "teste@gmail.com",
+  "senha": "senha1234"
+}
+```
+
+![Cadastro de usuário](img/cadastrar-usuario.jpeg)
+
+### Login
+
+`POST /api/usuarios/login`
+
+```json
+{
+  "email": "teste@gmail.com",
+  "senha": "senha1234"
+}
+```
+
+![Login do usuário](img/login.jpeg)
+
+### Usuários no banco de dados
+
+![Tabela usuarios no phpMyAdmin](img/usuarios-banco.png)

@@ -1,30 +1,26 @@
-const form = document.querySelector("form");
 
-form.addEventListener("submit", async (event) => {
-  event.preventDefault(); // impede a página de recarregar
+const botaoEntrar = document.getElementById("botaoEntrar");
+const campoEmail = document.getElementById("email");
+const campoSenha = document.getElementById("senha");
+const mensagemErro = document.getElementById("mensagemErro");
 
-  const email = document.getElementById("email").value.trim();
-  const senha = document.getElementById("senha").value;
+botaoEntrar.addEventListener("click", (event) => {
+  event.preventDefault();
 
-  try {
-    const resposta = await fetch("http://localhost:3000/usuarios/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, senha }),
-    });
+  const usuario = campoEmail.value.trim();
+  const senha = campoSenha.value;
 
-    const dados = await resposta.json();
-
-    if (!resposta.ok) {
-      alert(dados.Info || "Erro ao fazer login");
-      return;
-    }
-
-    localStorage.setItem("usuario", JSON.stringify(dados));
-    alert(`Bem-vindo, ${dados.nome}!`);
-    // window.location.href = "./home.html";
-  } catch (err) {
-    console.error(err);
-    alert("Não foi possível conectar ao servidor");
+  if (usuario === "kennor@gmail.com" && senha === "senha123") {
+    mensagemErro.textContent = "";
+    window.location.href = "../public/index.html";
+  } else {
+    mensagemErro.textContent = "Usuário ou senha incorretos. Tente novamente.";
   }
+});
+
+// Limpa a mensagem quando começar a digitar novamente
+[campoEmail, campoSenha].forEach((campo) => {
+  campo.addEventListener("input", () => {
+    mensagemErro.textContent = "";
+  });
 });

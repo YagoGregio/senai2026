@@ -11,7 +11,12 @@ const app = express();
 
 app.use(cors());
 
+
 app.use(express.json());
+app.use((req, res, next) => {
+    console.log(req.method, req.originalUrl, req.headers['content-type'], req.body);
+    next();
+});
 
 app.use(express.static('public'));
 
@@ -34,3 +39,4 @@ app.use((req, res) => {
 });
 
 console.log('DB:', process.env.DB_HOST, process.env.DB_USER, process.env.DB_NAME);
+

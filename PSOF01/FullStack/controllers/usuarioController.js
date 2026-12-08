@@ -1,40 +1,34 @@
-const usuarioModel = require("../models/usuarioModel.js");
+const usuarioModel = require("../models/usuarioModel");
 
 const cadastrar = async (req, res) => {
-  try {
-    const usuario = await usuarioModel.cadastrar(req.body);
+    try {
+        const usuario = await usuarioModel.cadastrar(req.body);
 
-    res.status(201).json(usuario);
-  } catch (err) {
-    res.status(500).json(err.message);
-  }
+        res.json(usuario).status(201).end();
+    }catch (err) {
+        res.json(err.message).status(500).end();
+    }
 };
 
 const login = async (req, res) => {
-  try {
-    const usuario = await usuarioModel.login(req.body);
+    try {
+        const usuario = await usuarioModel.login(req.body);
 
-    if (usuario.length === 0) {
-      res.status(401).json({ Info: "E-mail ou Senha Incorretos" });
-    } else {
-      res.status(200).json(usuario[0]);
+        // if(usuario.length() == 0) {
+        //     res.json({"info": "E-mail ou Senha Incorretos"}).status(404).end();
+        // }else {
+        //     res.json(usuario[0]).status(200).end();
+        // }
+
+        (usuario.length === 0) 
+        ? res.json({"info": "E-mail ou Senha Incorretos"}).status(404).end()
+        : res.json(usuario[0]).status(200).end()
+    }catch (err) {
+        res.json(err.message).status(500).end();
     }
-  } catch (err) {
-    res.status(500).json(err.message);
-  }
-};
-
-const listar = async (req, res) => {
-  try {
-    const usuarios = await usuarioModel.listar();
-    res.status(200).json(usuarios);
-  } catch (err) {
-    res.status(500).json(err.message);
-  }
 };
 
 module.exports = {
-  cadastrar,
-  login,
-  listar
+    cadastrar,
+    login
 };
