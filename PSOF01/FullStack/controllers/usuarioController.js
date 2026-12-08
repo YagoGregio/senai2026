@@ -14,17 +14,13 @@ const login = async (req, res) => {
     try {
         const usuario = await usuarioModel.login(req.body);
 
-        // if(usuario.length() == 0) {
-        //     res.json({"info": "E-mail ou Senha Incorretos"}).status(404).end();
-        // }else {
-        //     res.json(usuario[0]).status(200).end();
-        // }
+        if (usuario.length === 0) {
+            return res.status(401).json({ info: "E-mail ou Senha Incorretos" });
+        }
 
-        (usuario.length === 0) 
-        ? res.json({"info": "E-mail ou Senha Incorretos"}).status(404).end()
-        : res.json(usuario[0]).status(200).end()
-    }catch (err) {
-        res.json(err.message).status(500).end();
+        res.status(200).json(usuario[0]);
+    } catch (err) {
+        res.status(500).json({ erro: err.message });
     }
 };
 

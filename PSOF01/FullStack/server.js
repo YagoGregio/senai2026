@@ -38,5 +38,3 @@ app.use((req, res) => {
     res.status(404).json({ erro: `Rota não encontrada: ${req.method} ${req.originalUrl}` });
 });
 
-console.log('DB:', process.env.DB_HOST, process.env.DB_USER, process.env.DB_NAME);
-

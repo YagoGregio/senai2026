@@ -1,20 +1,32 @@
-
 const botaoEntrar = document.getElementById("botaoEntrar");
 const campoEmail = document.getElementById("email");
 const campoSenha = document.getElementById("senha");
 const mensagemErro = document.getElementById("mensagemErro");
 
-botaoEntrar.addEventListener("click", (event) => {
+botaoEntrar.addEventListener("click", async (event) => {
   event.preventDefault();
 
-  const usuario = campoEmail.value.trim();
+  const email = campoEmail.value.trim();
   const senha = campoSenha.value;
 
-  if (usuario === "teste@gmail.com" && senha === "senha123") {
-    mensagemErro.textContent = "";
-    window.location.href = "../public/index.html";
-  } else {
-    mensagemErro.textContent = "Usuário ou senha incorretos. Tente novamente.";
+  try {
+    const resposta = await fetch("/api/usuarios/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, senha })
+    });
+
+    const dados = await resposta.json();
+
+    // sem "id" na resposta, o login falhou
+    if (!resposta.ok || !dados.id) {
+      mensagemErro.textContent = "Usuário ou senha incorretos. Tente novamente.";
+      return;
+    }
+
+    window.location.href = "index.html";
+  } catch (erro) {
+    mensagemErro.textContent = "Não foi possível conectar ao servidor.";
   }
 });
 
