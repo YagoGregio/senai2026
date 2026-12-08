@@ -24,7 +24,17 @@ const login = async (req, res) => {
   }
 };
 
+const listar = async (req, res) => {
+  try {
+    const usuarios = await usuarioModel.listar();
+    res.status(200).json(usuarios);
+  } catch (err) {
+    res.status(500).json(err.message);
+  }
+};
+
 module.exports = {
   cadastrar,
-  login
+  login,
+  listar
 };

@@ -4,8 +4,8 @@ const router = express.Router();
 
 const usuarioController = require('../controllers/usuarioController.js');
 
-router.post('/cadastrar', usuarioController.cadastrar)
+router.post('/cadastrar', usuarioController.cadastrar);
 router.post('/login', usuarioController.login);
-router.get('/', usuarioController.login)
+router.get('/', usuarioController.listar);
 
 module.exports = router;

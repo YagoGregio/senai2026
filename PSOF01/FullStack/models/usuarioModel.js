@@ -31,7 +31,16 @@ const login = async ({ email, senha }) => {
   return linha;
 };
 
+const listar = async () => {
+  const [linhas] = await db.query(
+    "SELECT id, nome, email, isadmin FROM usuarios" // sem a coluna senha
+  );
+  return linhas;
+};
+
+
 module.exports = {
   login,
-  cadastrar
+  cadastrar,
+  listar
 };
